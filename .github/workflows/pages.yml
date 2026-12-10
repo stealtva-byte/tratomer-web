@@ -26,6 +26,13 @@ jobs:
           test -f public/index.html
           test -f public/sw.js
           test -f public/storage-config.js
+      - name: Prepare optional on-device speech model
+        if: ${{ hashFiles('tratomer-web.zip') != '' }}
+        run: |
+          if [ -f public/prepare-speech-assets.sh ]; then
+            bash public/prepare-speech-assets.sh "$PWD/public/speech-base-v1"
+            rm public/prepare-speech-assets.sh
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
